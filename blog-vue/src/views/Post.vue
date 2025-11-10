@@ -126,11 +126,13 @@
     }
 
     onMounted(async () => {
-        await loadArticle(); 
-        await getCollections();
-        updateTitle();
+        document.addEventListener('editor-ready', async () => {
+            await loadArticle();
+            await getCollections();
+            await updateTitle();
+        });
 
-        nextTick(() => {
+        await nextTick(() => {
             if (window.Prism) {
                 window.Prism.highlightAll()
             }
