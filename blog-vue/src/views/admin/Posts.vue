@@ -497,7 +497,7 @@
         .catch (error => {
             console.error("修改文章错误", error);
         });
-
+        collection.value = null;  // 清空文章合集状态，批量编辑也会用
         editingArticleIndex.value = null;  // 关闭快捷编辑框
         await loadArticles();  // 刷新文章数据
     };
@@ -648,19 +648,24 @@
     async function batchSave(articles) {
         try {
             for (const article of articles) {
+                // 保存失败没有提示
+                const tt = ref(null)
                 let articleContent = '';
                 await axios.get(`http://localhost:8080/articles/${article.articleId}`)
                 .then(response => {
                     articleContent = response.data.content;
                 });
+                let categoryItem;
+                if (categoryMultipleBar.value != null) {
+                    categoryItem = {
+                        archiveId: categoryMultipleBar.value.id,
+                        name: categoryMultipleBar.value.value,
+                        taxonomy: 'category'
+                    };
+                } else {
+                    categoryItem = article.category;
+                }
 
-                let categoryItem = {
-                    archiveId: categoryMultipleBar.value.id,
-                    name: categoryMultipleBar.value.value,
-                    taxonomy: 'category'
-                };
-
-                article.tags = [];
                 for (const tag of tagsMultipleBar.value) {
                     try {
                         const response = await axios.post('http://localhost:8080/admin/archives', {
@@ -686,7 +691,7 @@
                     comments: article.comments,
                     category: categoryItem,
                     tags: article.tags,
-                    collection: collection.value
+                    collection: collection.value==null ? article.collection : collection.value
                 })
                 .catch (error => {
                     console.error("修改文章错误", error);
@@ -784,7 +789,7 @@ th span {
 }
 
 .search-input {
-    padding: 5px, 5px; 
+    padding: 5px 5px;
     margin-right: 8px; 
     border: none; 
     outline: none;
