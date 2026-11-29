@@ -68,7 +68,6 @@ public class ArchiveService {
         List<ArchiveListDTO> archiveListDTOSs = archiveMapper.getByTaxonomyWithCount(taxonomy, dbSortField, order, size, offset);
         int total = archiveMapper.countByTaxonomy(taxonomy);
 
-        logger.info("查询完成，分类方法: {}, 记录总数: {}", taxonomy, total);
         return new Page<>(archiveListDTOSs, total, page, size);
     }
 
@@ -84,7 +83,6 @@ public class ArchiveService {
         List<Archive> archives = archiveMapper.getByTaxonomy(taxonomy, dbSortField, order, size, offset);
         int total = archiveMapper.countByTaxonomy(taxonomy);
 
-        logger.info("查询完成，分类方法: {}, 记录总数: {}", taxonomy, total);
         return new Page<>(archives, total, page, size);
     }
 
@@ -92,7 +90,6 @@ public class ArchiveService {
     public void add(Archive archive) {
         validateArchive(archive);
         archiveMapper.add(archive);
-        logger.info("新增归档成功: {}", archive);
     }
 
     @Transactional
@@ -100,7 +97,6 @@ public class ArchiveService {
         validateId(id, "归档 ID ");
         archiveMapper.delete(id);
         archiveRelationshipMapper.deleteByArchiveId(id);
-        logger.info("删除归档成功，ID: {}", id);
     }
 
     @Transactional
@@ -110,12 +106,9 @@ public class ArchiveService {
             throw new IllegalArgumentException("归档 ID 不存在，无法更新");
         }
         archiveMapper.update(archive);
-        logger.info("归档更新成功: {}", archive);
     }
 
     public Map<Integer, Map<Integer, List<ArchiveArticle>>> getArchiveByDate() {
-        logger.info("查询时间线归档");
-
         List<ArticleRecord> records = archiveMapper.getArchiveDates();
 
         // 使用 TreeMap 保证年份按降序排序
@@ -137,20 +130,17 @@ public class ArchiveService {
 
     @Transactional
     public List<ArticleCollection> getCollectionByArticle(Integer articleId) {
-        logger.info("查询文章集合：{}", articleId);
         validateId(articleId, "文章ID");
         return archiveMapper.getCollection(articleId);
     }
 
     @Transactional
     public List<ArchiveListDTO> getCollections() {
-        logger.info("查询所有文章集合");
         return archiveMapper.getAllCollection();
     }
 
     @Transactional
     public List<ArchiveListDTO> getArchiveByCategory(String sort, String order) {
-        logger.info("查询分类归档");
         String sortFiled = getValidSortField(sort);
         String orderFiled = getValidOrder(order);
         return archiveMapper.getAllByTaxonomyWithCount("category", sortFiled, orderFiled);
@@ -158,7 +148,6 @@ public class ArchiveService {
 
     @Transactional
     public List<ArchiveListDTO> getArchiveByTag(String sort, String order) {
-        logger.info("查询标签归档");
         String sortFiled = getValidSortField(sort);
         String orderFiled = getValidOrder(order);
         return archiveMapper.getAllByTaxonomyWithCount("post_tag", sortFiled, orderFiled);
@@ -166,7 +155,6 @@ public class ArchiveService {
 
     @Transactional
     public void setArticlesCollection(List<Integer> articleIds, Integer collectionId) {
-        logger.info("批量设置文章所属合集");
         for (Integer e : articleIds) {
             archiveRelationshipMapper.add(collectionId, e);
         }

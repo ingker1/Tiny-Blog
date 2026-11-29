@@ -119,7 +119,6 @@ public class CommentService {
         List<CommentListDTO> comments = commentMapper.getAll(sort, order, size, offset);
         Integer total = commentMapper.count();
 
-        logger.info("分页查询所有评论，页数：{}，每页个数：{}，总记录数：{}，排序：{}，顺序：{}", page, size, total, sort, order);
         return new Page<>(comments, total, page, size);
     }
 
@@ -128,9 +127,7 @@ public class CommentService {
         validateComment(comment);
         try {
             commentMapper.add(comment);
-            logger.info("添加评论成功: {}", comment);
             articleMapper.increaseField("comments_count", comment.getArticleId());
-            logger.info("文章字段自增成功: field={}, id={}", "comments_count", comment.getArticleId());
         } catch (Exception e) {
             logger.error("添加评论失败: {}", e.getMessage());
             throw new RuntimeException(e);
@@ -142,7 +139,6 @@ public class CommentService {
         validateId(id, "评论ID");
         try {
             commentMapper.delete(id);
-            logger.info("删除评论成功, ID: {}", id);
         } catch (Exception e) {
             logger.error("删除评论失败: {}", e.getMessage());
             throw new RuntimeException(e);
