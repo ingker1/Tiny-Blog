@@ -3,11 +3,9 @@
         <div class="editItem">
             <h3>发布状态</h3>
             <div class="content">
-                <CustomSelect
-                    v-model="statusComputed"
-                    :options="statusOptions"
-                    placeholder="选择状态"
-                />
+                <select v-model="statusComputed" aria-label="发布状态">
+                    <option v-for="item in statusOptions" :key="item.value" :value="item.value">{{ item.label }}</option>
+                </select>
             </div>
         </div>
       
@@ -21,11 +19,9 @@
             <div class="editItem">
             <h3>分类</h3>
             <div class="content">
-                <CustomSelect
-                    v-model="categoryComputed"
-                    :options="categoryOptions"
-                    placeholder="选择分类"
-                />
+                <select v-model="categoryComputed" aria-label="分类">
+                    <option v-for="item in categoryOptions" :key="item.value" :value="item.value">{{ item.label }}</option>
+                </select>
             </div>
         </div>
 
@@ -49,10 +45,9 @@
   
   
 <script setup>
-    import { ref, computed, watch, onMounted, defineProps, defineEmits } from 'vue';
-    import CustomSelect from '@/components/CustomSelect.vue';
+import {computed, defineEmits, defineProps, onMounted, ref, watch} from 'vue';
 
-    // 替换为你的状态列表（动态设置 label）
+// 替换为你的状态列表（动态设置 label）
     const statusOptions = computed(() => [
         {
             value: 'publish',
@@ -248,5 +243,32 @@
     gap: 10px;            /* 标签之间的间距可自定义 */
     max-width: 100%;      /* 限制不能超出表格单元格 */
     box-sizing: border-box;
+}
+
+.content select {
+    min-width: 140px;
+    padding: 9px 34px 9px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    color: #333;
+    font-size: 14px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='14' height='8' viewBox='0 0 14 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.content select:hover {
+    background-color: #f0f0f0;
+}
+
+.content select:focus-visible {
+    border-color: #007bff;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.14);
 }
 </style>

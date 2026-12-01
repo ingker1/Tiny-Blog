@@ -3,29 +3,17 @@
 
     <!-- 筛选和排序 -->
     <div class="filters">
-        <CustomSelect
-        v-model="status"
-        :options="statusOptions"
-        placeholder="Select an option"
-        :searchable="true"
-        @change="applyFilters()"
-        />
+        <select v-model="status" aria-label="按状态筛选" @change="applyFilters()">
+            <option v-for="item in statusOptions" :key="item.value" :value="item.value">{{ item.label }}</option>
+        </select>
 
-        <CustomSelect
-        v-model="category"
-        :options="categorySelectItmes"
-        placeholder="Select an option"
-        :searchable="true"
-        @change="applyFilters()"
-        />
+        <select v-model="category" aria-label="按分类筛选" @change="applyFilters()">
+            <option v-for="item in categorySelectItmes" :key="item.value" :value="item.value">{{ item.label }}</option>
+        </select>
 
-        <CustomSelect
-        v-model="option"
-        :options="options"
-        placeholder="Select an option"
-        :searchable="true"
-        @change="applyFilters()"
-        />
+        <select v-model="option" aria-label="排序方式" @change="applyFilters()">
+            <option v-for="item in options" :key="item.value" :value="item.value">{{ item.label }}</option>
+        </select>
 
         <!-- 搜索框和图标并行 -->
         <div class="search-bar">
@@ -226,15 +214,14 @@
 </template>
 
 <script setup>
-    import { ref, onMounted, watch } from 'vue';
-    import { useRoute, useRouter } from 'vue-router'; // 导入useRouter来进行路由跳转
-    import axios from 'axios';
-    import QuickEdit from '@/components/QuickEdit.vue';
-    import CustomSelect from '@/components/CustomSelect.vue';
-    import '@/assets/style.css';
+import {onMounted, ref, watch} from 'vue';
+import {useRoute, useRouter} from 'vue-router'; // 导入useRouter来进行路由跳转
+import axios from 'axios';
+import QuickEdit from '@/components/QuickEdit.vue';
+import '@/assets/style.css';
 
 
-    // 定义响应式变量
+// 定义响应式变量
     const articles = ref([]);           // 用于存储文章列表
     const currentPage = ref(1);         // 当前页
     const totalPages = ref(1);          // 总页数
